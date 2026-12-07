@@ -113,14 +113,15 @@ int main(int argc, char *argv[]){}
 
 - Linux does not provide a single `exec()` system call, it provides a family of it: 
 
-|function|usage|
-|:------:|:---:|
-|execl()|Execute a program by specifying its path and passing arguments as a list of separate parameters.|
-|execlp()|Same as execl(), but searches for the executable in the directories listed in the PATH environment variable.|
-|execle()|Same as execl(), but allows supplying a custom environment for the new process.|
-|execv()|Execute a program by specifying its path and passing arguments as an array (vector) of strings.|
-|execvp()|Same as execv(), but searches for the executable using the PATH environment variable.|
-|execvpe()|Same as execvp(), but also allows specifying a custom environment for the new process.|
+|Function|Argument Style|Environment|usage|
+|:------:|:------------:|:---------:|:---:|
+|execl()|List of Arguments|Inherited|Execute a program by specifying its path and passing arguments as a list of separate parameters.|
+|execlp()|List of Arguments|Inherited + searches PATH|Same as execl(), but searches for the executable in the directories listed in the PATH environment variable.|
+|execle()|List of Arguments|Custom environment|Same as execl(), but allows supplying a custom environment for the new process.|
+|execv()|Array(char *argv[])|Inherited|Execute a program by specifying its path and passing arguments as an array (vector) of strings.|
+|execvp()|Array(char *argv[])|Inherited + Searches PATH|Same as execv(), but searches for the executable using the PATH environment variable.|
+|execvpe()|Array(char *argv[])|Custom Environment + Searches PATH|Same as execvp(), but also allows specifying a custom environment for the new process.|
+|execve()|Array(char *argv[])|Custom Environment|Execute a program by specifying its exact path, passing arguments as an array, and supplying a custom environment for the new proces|
 
 - Naming convention
   - l → arguments are passed as a list (arg1, arg2, ...)
